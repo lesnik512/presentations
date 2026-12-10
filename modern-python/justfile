@@ -2,7 +2,24 @@ marp := "npx --yes @marp-team/marp-cli@4.5.1"
 
 build:
     mkdir -p .build
+    cp -R assets .build/
     {{marp}} slides.md -o .build/index.html
 
 run port="8000": build
     python3 -u -m http.server {{quote(port)}} --bind 127.0.0.1 --directory .build
+
+pdf:
+    #!/usr/bin/env bash
+    set -euo pipefail
+    mkdir -p .build
+    browser="${BROWSER_PATH:-}"
+    if [[ -z "$browser" ]]; then
+        cache="$PWD/.build/chromium"
+        PLAYWRIGHT_BROWSERS_PATH="$cache" npx --yes playwright@1.62.1 install chromium --only-shell --no-progress
+        browser="$(find "$cache" -type f \( -name chrome-headless-shell -o -name chrome-headless-shell.exe \) -print -quit)"
+    fi
+    if [[ ! -x "$browser" ]]; then
+        printf 'PDF browser is not executable: %s\n' "$browser" >&2
+        exit 1
+    fi
+    {{marp}} --browser-path "$browser" --allow-local-files --pdf slides.md -o .build/slides.pdf

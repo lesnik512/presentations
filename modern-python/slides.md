@@ -82,6 +82,16 @@ style: |
   section.metrics table td, section.metrics table th { border-bottom: 0; }
   section.metrics table th { border-bottom: 1px solid var(--line); padding-bottom: 17px; }
   section.metrics h6 { margin-top: 21px; }
+  section.base-stack table { width: 535px; }
+  section.sticker-side { padding-right: 425px; }
+  section img[src^="assets/sticker-"] {
+    position: absolute;
+    top: 165px;
+    right: 90px;
+    width: 300px;
+  }
+  section.metrics img[src^="assets/sticker-"] { top: 378px; left: 365px; width: 265px; }
+  section.code-focus img[src^="assets/sticker-"] { top: 385px; width: 265px; }
   section.cover {
     background-image: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDAgMTAwIiByb2xlPSJpbWciIGFyaWEtbGFiZWw9Ik1vZGVybiBQeXRob24iPjxwYXRoIGQ9Ik0xNSA2OCBMMTUgMTUgTDY4IDE1IiBmaWxsPSJub25lIiBzdHJva2U9IiNmNGYxZTgiIHN0cm9rZS13aWR0aD0iMTEiIHN0cm9rZS1saW5lY2FwPSJidXR0IiBzdHJva2UtbGluZWpvaW49Im1pdGVyIi8+PHJlY3QgeD0iNjEiIHk9IjgiIHdpZHRoPSIxNCIgaGVpZ2h0PSIxNCIgcng9IjIiIGZpbGw9IiNmNGYxZTgiLz48cG9seWdvbiBwb2ludHM9IjkuNSw2NiAyMC41LDY2IDIwLjUsNjggOS41LDc5IiBmaWxsPSIjZjRmMWU4Ii8+PHBhdGggZD0iTTg1IDMyIEw4NSA4NSBMMzIgODUiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2YwYjUyOCIgc3Ryb2tlLXdpZHRoPSIxMSIgc3Ryb2tlLWxpbmVjYXA9ImJ1dHQiIHN0cm9rZS1saW5lam9pbj0ibWl0ZXIiLz48cmVjdCB4PSIyNSIgeT0iNzgiIHdpZHRoPSIxNCIgaGVpZ2h0PSIxNCIgcng9IjIiIGZpbGw9IiNmMGI1MjgiLz48cG9seWdvbiBwb2ludHM9IjkwLjUsMzQgNzkuNSwzNCA3OS41LDMyIDkwLjUsMjEiIGZpbGw9IiNmMGI1MjgiLz48cG9seWxpbmUgcG9pbnRzPSI0NSw0MCA1Nyw1MCA0NSw2MCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZjBiNTI4IiBzdHJva2Utd2lkdGg9IjYiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjwvc3ZnPgo="), radial-gradient(ellipse at 86% 54%, #284438 0%, var(--slate) 57%);
     background-repeat: no-repeat;
@@ -103,6 +113,11 @@ style: |
   section.closing ul { margin-top: 16px; padding-left: 0; list-style: none; font-size: 26px; }
   section.closing li { margin: 6px 0; }
   section.cover, section.closing { align-content: center; }
+  section.cover { background-position: right 135px top 92px, center; background-size: 180px 180px, cover; }
+  section.cover img[src^="assets/sticker-"] { top: 295px; right: 90px; }
+  section.base-stack img[src^="assets/sticker-"] { top: 150px; width: 360px; }
+  section.closing { background-position: right 110px top 105px, center; }
+  section.closing img[src^="assets/sticker-"] { top: 350px; width: 260px; }
   section.package h1 { color: var(--mint); }
   section p + table { margin-top: 15px; }
   section.code-focus pre code {
@@ -132,19 +147,22 @@ style: |
 
 **Артур Шириев**
 
+![Всё своё. Даже баги.](assets/sticker-cover.png)
+
 <!--
-- вначале хочу задать пару вопросов
+- Меня зовут Артур, техлид в одном банке, но больше половины времени занимаюсь разработкой.
+- Волнительно выступать перед живыми людьми, обычно общаюсь со своим ноутбуком
+- Вначале хочу задать пару вопросов
 - Поднимите руку, кто знает, что такое transactional outbox. А кто применял в реальном проекте?
 - А теперь поднимите руку, кто знает, что такое circuit breaker. А кто применял в реальном проекте?
-- Оба паттерна применяю в рабочих сервисах и реализовываю инструментами из modern-python
-- На разработку уходит около 70% моего времени.
+- Оба паттерна понадобились в рабочих сервисах и их можно реализовать инструментами из modern-python
 -->
 
 ---
 
 <!-- _class: metrics -->
 
-# Чат-платформа в продакшене
+# На чем обкатывается
 
 | Python-сервисов | RPS в среднем | RPS в пике | MPS в среднем |
 | :--- | :--- | :--- | :--- |
@@ -152,15 +170,20 @@ style: |
 
 ###### Данные за ноябрь
 
+![Починил. Осталось 36.](assets/sticker-scale.png)
+
 <!--
-- Статистика за ноябрь
-- Много как асинхронного взаимодействия через очереди, так и синхронного через HTTP.
-- И часто приходится решать одни и те же проблемы в разных сервисах.
+- Вот собственно из-за чего эти инструменты появляются.
+- В проекте много как асинхронного взаимодействия через очереди, так и синхронного через HTTP.
+- И часто приходится решать одни и те же проблемы в разных сервисах
+- и хочется переиспользовать готовые решения без копирования
 -->
 
 ---
 
-# Базовый стек
+<!-- _class: base-stack -->
+
+# База
 
 | Что нужно сервису | На чём работает |
 | :--- | :--- |
@@ -168,20 +191,22 @@ style: |
 | Сообщения в Kafka | **FastStream** с aiokafka |
 | Работа с PostgreSQL | **SQLAlchemy** и asyncpg |
 
+![Это несущая зависимость.](assets/sticker-base.png)
+
 <!--
-- дальше про базовый стэк
-- также еще используется faststream-stomp, redis и много чего еще
+- А это база
 - FastAPI тоже поддерживается в решениях modern-python, но в этом году FastAPI везде выпилили
-- Далее на примере типичных задач покажу, чем дополняется этот базовый стэк
+- также еще используется redis, S3 и много чего еще, но про них не сегодня
+- такой фундамент, дальше покажу, чем это расширяется
 -->
 
 ---
 
-<!-- _class: package -->
+<!-- _class: package sticker-side -->
 
 # lite-bootstrap
 
-Подключает наблюдаемость при запуске сервиса.
+Подключает observability при запуске сервиса.
 
 | Сигнал | Инструмент |
 | :--- | :--- |
@@ -192,9 +217,12 @@ style: |
 
 ###### 34 сервиса. Альтернатива microbootstrap
 
+![This is traced.](assets/sticker-traced.png)
+
 <!--
 - lite-bootstrap - это по сути переосмысленный microbootstrap, который не заставляет использовать pydantic-settings для конфигурации
-- Например, и к Litestar, и к FastStream можно подключить логи через structlog, метрики Prometheus, трейсинг OpenTelemetry и отправку ошибок в Sentry
+- Например, и к Litestar, и к FastStream можно подключить все вот это добро одним конфигом.
+- В нашем проекте у нас есть специальная библиотека с общими настройками, которая умеет готовить конфиги для бутстрапа
 -->
 
 ---
@@ -216,28 +244,29 @@ app = bootstrapper.bootstrap()
 ```
 
 <!--
+- небольшой пример, как это выглядит
+- под капотом генерируется лайфспан, то есть при завершении приложения лайт бустстрап приберется за собой
 - Много всяких настроек, поддерживается fastapi, litestar, faststream, fastmcp и можно без фреймворка тоже запустить
 - Также есть внутренний пакет, который содержит общие настройки и подготавливает базовые конфигурации для lite-bootstrap
-- Если кому-то интересно, пишите в личку, поделюсь примером
-- Для примера нужны extras litestar-logging и litestar-otl. Спаны выводятся в stdout.
 -->
 
 ---
 
-<!-- _class: package -->
+<!-- _class: package sticker-side -->
 
 # modern-di
 
 - Один контейнер для Litestar и FastStream
 - Связи по аннотациям типов
-- Скоупы приложения и запроса
+- Скоупы, как в "дишке"
 
-###### 30 сервисов. Альтернативы dishka и dependency-injector
+###### 30 сервисов
+
+![DI много. Моего нет.](assets/sticker-di.png)
 
 <!--
-- Содержит граф зависимостей, при этом зависимости можно указывать явно и также они могут связываться автоматически на основе аннотаций типов
-- Про DI холиварить особо желания нет, мне дишка не нравится
-- Если один сервис содержит приложения Litestar и FastStream, они могут использовать общий IoC.
+- вначале появился that-depends - так как dependency-injector какое-то время был заброшен и нужна была замена
+- потом подсмотрел у дишки скоупы и так появился modern-di
 -->
 
 ---
@@ -252,8 +281,7 @@ class ChatRepo: ...
 @dataclass
 class ChatService:
     chat_repo: ChatRepo
-    def fetch_status(self) -> str:
-        return "ok"
+    ...
 
 class Dependencies(Group):
     chat_repo = providers.Factory(ChatRepo, scope=Scope.REQUEST)
@@ -261,7 +289,7 @@ class Dependencies(Group):
 
 @get("/chat/status")
 async def chat_status(chat_service: NamedDependency[ChatService]) -> dict[str, str]:
-    return {"status": chat_service.fetch_status()}
+    ...
 
 groups = [Dependencies]
 plugin = ModernDIPlugin(Container(groups=groups), autowired_groups=groups)
@@ -270,10 +298,10 @@ app = Litestar(route_handlers=[chat_status], plugins=[plugin])
 
 <!--
 - chat_service имеет в зависимостях chat_repo, и эти классы свяжутся автоматически
-- импорты со слайдов убрал, чтобы было удобно читать
-- скоупов в основном используются два: APP - для зависимостей, которые могут жить, пока живет приложение=
+- скоупов в основном используются два: APP - для зависимостей, которые могут жить, пока живет приложение
 - либо зависимости, которые актуальны только в рамках одного запроса или сообщения
-- вообще это мой второй DI фреймворк, не хочу сейчас в это погружаться, если что с радостью готов обсудить DI
+- обычно chat_repo зависит от ORM сессии со скоупом REQUEST
+- который зависит от engine со скоупом APP
 -->
 
 ---
@@ -293,7 +321,9 @@ HTTP-клиент поверх `httpx2`
 ###### 15 сервисов
 
 <!--
-- В Python я собрал эти механизмы в клиенте поверх `httpx2` и добавил декодирование ответов в модель. Покажу три случая, где это пригодится.
+- В Python я собрал эти механизмы в клиенте поверх `httpx2` и добавил декодирование ответов в модель.
+На старте клодом проводил исследование у соседних экосистем, чтобы перенять лучший опыт.
+Покажу пару случаем, где это пригодится.
 -->
 
 ---
@@ -311,6 +341,8 @@ user = await client.get("/users/42", response_model=User)
 ```
 
 ###### Pydantic, msgspec или свой декодер
+
+![Я вам не dict.](assets/sticker-decoder.png)
 
 <!--
 - Модель указываю прямо в запросе. Клиент выбирает декодер по типу и возвращает готовый объект. Есть готовые декодеры для Pydantic и msgspec, можно написать свой.
@@ -330,6 +362,8 @@ client = AsyncClient(
 ```
 
 ###### До 200 мс ожидания свободного слота
+
+![Всех люблю. Всех не вывезу.](assets/sticker-bulkhead.png)
 
 <!--
 - Внешний API замедлился, и все десять слотов заняты. Следующий вызов ждёт освобождения слота до 200 мс. Если слот так и не освободился, клиент отклоняет вызов с `BulkheadFullError` ещё до отправки.
@@ -351,11 +385,15 @@ client = AsyncClient(
 )
 ```
 
+![Всё. Я обиделся.](assets/sticker-breaker.png)
+
 <!--
 - Используем один клиент для вызовов этого API, чтобы breaker помнил предыдущие ошибки. Пока он открыт, клиент сразу отклоняет вызов с `CircuitOpenError`. Через 30 секунд следующий запрос становится пробным. Если он успешен, вызовы продолжаются как обычно.
 -->
 
 ---
+
+<!-- _class: sticker-side -->
 
 # Другие middleware для HTTP
 
@@ -365,13 +403,15 @@ client = AsyncClient(
 | **Timeout** | Ограничивает общее время вызова |
 | **Keyed circuit breaker** | Хранит отдельное состояние для каждого API |
 
+![Я не спамлю. Я ретраю.](assets/sticker-retry.png)
+
 <!--
 - Retry увеличивает задержку между повторами. AsyncTimeout ограничивает общее время, включая повторы.
 -->
 
 ---
 
-<!-- _class: package -->
+<!-- _class: package sticker-side -->
 
 # faststream-outbox
 
@@ -382,14 +422,18 @@ Transactional outbox на PostgreSQL
 | Сохраняем изменение и событие | Консьюмер забирает событие |
 
 - При откате событие исчезает вместе с изменением
-- Если процесс упал до отправки, событие остаётся в outbox
+- Пока не отправлено, не удаляется
 - Запись можно запланировать на будущее
 
-###### 9 сервисов
+###### 9 сервисов. Альтернатива - faststream-sqlbroker, faststream-redis-timers
+
+![Я упал. Письмо — нет.](assets/sticker-outbox.png)
 
 <!--
 - faststream-outbox добавляет к FastStream очередь на PostgreSQL. Бизнес-изменение и событие сохраняются в общей транзакции SQLAlchemy.
-- Консьюмер запускаем в отдельном контейнере. При повторной доставке нужен inbox.
+- идею и стартовую архитектуру скомуниздил из PR к фастстриму, которого я не дождался, а задачи надо было решать
+- Релей, то бишь читалку таблицы запускаем в отдельном контейнере.
+- При повторной доставке нужен inbox, об этом дальше
 -->
 
 ---
@@ -414,14 +458,16 @@ async def create_message(
 ```
 
 <!--
-- `publish()` добавляет событие в outbox через ту же сессию. При коммите сохраняются обе записи, и консьюмер может забрать событие. При откате отменяются обе записи.
-- chat_messages описывает таблицу сообщений чата, а broker уже настроен на таблицу outbox.
+- `publish()` добавляет событие в outbox через ту же сессию.
+- При коммите сохраняются обе записи, и консьюмер может забрать событие. При откате отменяются обе записи.
 - Доставка at-least-once. Дедупликацию разберём на следующем слайде.
+- также если вы вдруг используете транзакции в редисе, то попробуйте faststream-redis-timers
+- это почти то же самое, но для редиса
 -->
 
 ---
 
-<!-- _class: package -->
+<!-- _class: package sticker-side -->
 
 # sqlalchemy-inbox
 
@@ -434,6 +480,8 @@ Transactional inbox на PostgreSQL
 | Сбой до коммита | Откатывает отметку. Повтор можно обработать |
 
 ###### 6 сервисов
+
+![Тебя уже кормили.](assets/sticker-inbox.png)
 
 
 
@@ -459,7 +507,7 @@ async def on_message(session: AsyncSession, message_id: str, chat_id: int) -> No
 
 ---
 
-<!-- _class: package -->
+<!-- _class: package sticker-side -->
 
 # faststream-concurrent-aiokafka
 
@@ -472,6 +520,8 @@ async def on_message(session: AsyncSession, message_id: str, chat_id: int) -> No
 
 ###### 8 сервисов
 
+![Кто быстро работает, тот ждёт.](assets/sticker-kafka.png)
+
 <!--
 - Один обработчик ждёт ответа от базы. Пока он ждёт, можно заняться следующим сообщением. Обработчики могут завершаться в разном порядке, поэтому смещение в Kafka продвигаем только до первого незавершённого сообщения. Когда 40 закончится, можно закоммитить сразу оба.
 - Middleware для FastStream с aiokafka. Параллелизм ограничивается, смещения коммитятся пачками по каждой партиции.
@@ -479,12 +529,16 @@ async def on_message(session: AsyncSession, message_id: str, chat_id: int) -> No
 
 ---
 
+<!-- _class: sticker-side -->
+
 # Шаблоны сервисов
 
 - **FastAPI** [fastapi-sqlalchemy-template](https://github.com/modern-python/fastapi-sqlalchemy-template)
 - **Litestar** [litestar-sqlalchemy-template](https://github.com/modern-python/litestar-sqlalchemy-template)
 
 В обоих уже настроены PostgreSQL, SQLAlchemy, Alembic и pytest. DI через `modern-di`, наблюдаемость через `lite-bootstrap`.
+
+![Скопировал. Теперь архитектор.](assets/sticker-templates.png)
 
 <!--
 - С FastAPI-шаблона у меня начался Modern Python. Вернее тогда это был просто личный репозиторий
@@ -508,6 +562,8 @@ async def on_message(session: AsyncSession, message_id: str, chat_id: int) -> No
 - Telegram [@lesnik512](https://t.me/lesnik512)
 - GitHub [lesnik512](https://github.com/lesnik512)
 - Все проекты и шаблоны [modern-python.org](https://modern-python.org/)
+
+![Ну хоть в dev.](assets/sticker-dev.png)
 
 <!--
 - Если вы писали что-то похожее, предлагаю обсудить на афтерпати.
