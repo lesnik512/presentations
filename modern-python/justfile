@@ -1,0 +1,8 @@
+marp := "npx --yes @marp-team/marp-cli@4.5.1"
+
+build:
+    mkdir -p .build
+    {{marp}} slides.md -o .build/index.html
+
+run port="8000": build
+    python3 -u -m http.server {{quote(port)}} --bind 127.0.0.1 --directory .build
