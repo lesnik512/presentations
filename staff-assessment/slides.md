@@ -54,6 +54,13 @@ style: |
   section.compact table th, section.compact table td { padding: 7px 10px; }
   section.compact .flow { margin-top: 15px; margin-bottom: 12px; }
   section.compact .node { padding: 12px; }
+  section.sticker-slide .sticker-layout { display: grid; grid-template-columns: minmax(0, 1fr) 260px; gap: 30px; align-items: center; }
+  section.sticker-slide .sticker-content { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+  section.sticker-slide .sticker-content .wide { grid-column: 1 / -1; }
+  section.sticker-slide .sticker-content .panel p { font-size: 24px; margin-bottom: 12px; }
+  section.sticker-slide .sticker-content .metric { font-size: 52px; }
+  section.sticker-slide .sticker-content .label { font-size: 21px; }
+  section.sticker-slide .sticker { display: block; width: 100%; height: auto; }
   section .callout { margin-top: 24px; padding: 16px 21px; border-left: 5px solid #176f65; background:#e4eeea; font-size: 26px; }
 ---
 <!-- _class: cover -->
@@ -91,9 +98,10 @@ style: |
 
 <div class="eyebrow">В команде</div>
 
+<!-- _class: sticker-slide -->
 # Повысил надёжность работы с Artemis
 
-<div class="three"><div class="panel"><h2>Проблема в Chat</h2><p>Обработка сообщений могла остановиться, хотя сервис продолжал считать соединение рабочим.</p><p><strong>Channels и Chats Delivery:</strong> сбои Artemis изолированы от Kafka.</p></div><div class="panel"><h2>Общая библиотека</h2><div class="metric">12</div><div class="label">принятых PR в Stompman</div><p>Обнаружение зависаний, подтверждение приёма сообщений, восстановление соединения.</p></div><div class="panel"><h2>За пределами Chat</h2><p>В исходной выборке 5 банковских репозиториев вне Chat с faststream-stomp.</p><p>Доработки вошли в публичные релизы Stompman и faststream-stomp.</p></div></div>
+<div class="sticker-layout"><div class="sticker-content"><div class="panel"><h2>Проблема в Chat</h2><p>Обработка сообщений могла остановиться, хотя сервис продолжал считать соединение рабочим.</p><p><strong>Channels и Chats Delivery:</strong> сбои Artemis изолированы от Kafka.</p></div><div class="panel"><h2>Общая библиотека</h2><div class="metric">12</div><div class="label">принятых PR в Stompman</div><p>Обнаружение зависаний, подтверждение приёма сообщений, восстановление соединения.</p></div><div class="panel wide"><h2>За пределами Chat</h2><p>В исходной выборке 5 банковских репозиториев вне Chat с faststream-stomp.</p><p>Доработки вошли в публичные релизы Stompman и faststream-stomp.</p></div></div><img class="sticker" src="assets/slide-03-connected-pulse.png" alt="Connected. Show me a pulse."></div>
 
 <div class="source">Stompman 3.20.0 / faststream-stomp 2.10.0 · 19.12.2026</div>
 
@@ -179,9 +187,10 @@ style: |
 
 <div class="eyebrow">За пределами команды</div>
 
+<!-- _class: sticker-slide -->
 # Доработал процесс согласования релизов через AutoCRQ
 
-<div class="grid"><div class="panel"><h2>В Chat</h2><p>Включил AutoCRQ по умолчанию в Chat Platform и Chat AI, перевёл сервисы на общую конфигурацию.</p><p>Подготовил инструкции по работе с согласованиями.</p></div><div class="panel"><h2>В Python Community</h2><p>Сделал прохождение AutoCRQ обязательным условием успешного релиза.</p><p>Выявил преждевременное закрытие заявок до завершения PROD и сообщил владельцам AutoCRQ. Проблема исправлена.</p></div></div>
+<div class="sticker-layout"><div class="sticker-content"><div class="panel"><h2>В Chat</h2><p>Включил AutoCRQ по умолчанию в Chat Platform и Chat AI, перевёл сервисы на общую конфигурацию.</p><p>Подготовил инструкции по работе с согласованиями.</p></div><div class="panel"><h2>В Python Community</h2><p>Сделал прохождение AutoCRQ обязательным условием успешного релиза.</p><p>Выявил преждевременное закрытие заявок до завершения PROD и сообщил владельцам AutoCRQ. Проблема исправлена.</p></div></div><img class="sticker" src="assets/slide-09-prod-done.png" alt="Done means PROD is done."></div>
 
 
 
